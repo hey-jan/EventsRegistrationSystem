@@ -1,0 +1,57 @@
+@model EventsRegistrationSystem.ViewModels.RegistrationFormViewModel
+
+@{
+    ViewData["Title"] = "Register Participant";
+}
+
+<section class="page-section">
+    <h2>Register Participant</h2>
+    <form asp-action="Create" method="post" class="simple-form">
+        <div asp-validation-summary="ModelOnly" class="message error-message"></div>
+
+        <div class="form-row">
+            <label asp-for="regCode"></label>
+            <input asp-for="regCode" />
+            <span asp-validation-for="regCode"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="partID"></label>
+            <select asp-for="partID" asp-items="Model.Participants">
+                <option value="">Select Participant</option>
+            </select>
+            <span asp-validation-for="partID"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="regDate"></label>
+            <input asp-for="regDate" type="date" />
+            <span asp-validation-for="regDate"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="regPMode"></label>
+            <select asp-for="regPMode">
+                <option value="">Select Payment Mode</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Online">Online</option>
+            </select>
+            <span asp-validation-for="regPMode"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="regFeePaid"></label>
+            <div class="read-only-box">This value is computed automatically after save based on event fee and discount rate.</div>
+        </div>
+
+        <div class="action-links">
+            <button type="submit">Save</button>
+            <a asp-action="Index">Back to List</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,24 @@
+@model EventsRegistrationSystem.Models.Event
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<section class="page-section">
+    <h2>Delete Event</h2>
+    <p>Delete this event record?</p>
+    <table class="data-table">
+        <tbody>
+            <tr><th>Event Code</th><td>@Model.evCode</td></tr>
+            <tr><th>Event Name</th><td>@Model.evName</td></tr>
+            <tr><th>Event Date</th><td>@Model.evDate.ToString("yyyy-MM-dd")</td></tr>
+        </tbody>
+    </table>
+    <form asp-action="Delete" method="post" class="simple-form">
+        <input type="hidden" asp-for="evCode" />
+        <div class="action-links">
+            <button type="submit">Delete</button>
+            <a asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>

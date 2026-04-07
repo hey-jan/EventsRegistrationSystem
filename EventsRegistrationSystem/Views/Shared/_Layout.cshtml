@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EventsRegistrationSystem</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EventsRegistrationSystem.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="page-width">
+            <h1 class="site-title">Events Registration System</h1>
+            <nav class="site-nav">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Events" asp-action="Index">Events</a>
+                <a asp-controller="Participants" asp-action="Index">Participants</a>
+                <a asp-controller="Registrations" asp-action="Index">Registrations</a>
+                <a asp-controller="Monitoring" asp-action="Index">Monitoring</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-width">
+        <main role="main">
+            <partial name="_StatusMessage" />
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="page-width">
+            <p>Skills Test Project</p>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

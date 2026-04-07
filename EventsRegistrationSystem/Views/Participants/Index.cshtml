@@ -1,0 +1,50 @@
+@model IEnumerable<EventsRegistrationSystem.Models.Participant>
+
+@{
+    ViewData["Title"] = "Participants";
+}
+
+<section class="page-section">
+    <h2>Participants Management</h2>
+    <form asp-action="Index" method="get" class="search-form">
+        <div class="form-row">
+            <label for="searchTerm">Search</label>
+            <input id="searchTerm" name="searchTerm" value="@ViewBag.SearchTerm" />
+        </div>
+        <div class="action-links">
+            <button type="submit">Search</button>
+            <a asp-action="Index">Clear</a>
+            <a asp-action="Create">Add Participant</a>
+        </div>
+    </form>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Participant ID</th>
+                <th>Event</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Discount Rate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.partID</td>
+                <td>@item.Event?.evName</td>
+                <td>@item.partFName</td>
+                <td>@item.partLName</td>
+                <td>@item.partDRate.ToString("P0")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.partID">View</a>
+                    <a asp-action="Edit" asp-route-id="@item.partID">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.partID">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

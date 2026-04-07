@@ -1,0 +1,135 @@
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+}
+
+.page-width {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header,
+.site-footer {
+  padding: 16px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.site-footer {
+  margin-top: 32px;
+  border-top: 1px solid #ccc;
+  border-bottom: 0;
+}
+
+.site-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.site-nav,
+.link-list,
+.action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+main {
+  padding: 24px 0;
+}
+
+.page-section {
+  margin-bottom: 24px;
+}
+
+a {
+  color: #0b57a4;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.message {
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  margin-bottom: 16px;
+}
+
+.success-message {
+  background: #f4fbf4;
+}
+
+.error-message,
+.validation-summary-errors {
+  background: #fff5f5;
+}
+
+.search-form,
+.simple-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #999;
+  background: #fff;
+}
+
+button {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.field-validation-error {
+  color: #b00020;
+}
+
+.validation-summary-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.read-only-box {
+  padding: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+@media (max-width: 640px) {
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

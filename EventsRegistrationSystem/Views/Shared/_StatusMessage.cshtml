@@ -1,0 +1,9 @@
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="message success-message">@successMessage</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="message error-message">@errorMessage</div>
+}

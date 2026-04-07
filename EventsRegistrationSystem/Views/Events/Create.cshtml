@@ -1,0 +1,51 @@
+@model EventsRegistrationSystem.Models.Event
+
+@{
+    ViewData["Title"] = "Add Event";
+}
+
+<section class="page-section">
+    <h2>Add Event</h2>
+    <form asp-action="Create" method="post" class="simple-form">
+        <div asp-validation-summary="ModelOnly" class="message error-message"></div>
+
+        <div class="form-row">
+            <label asp-for="evCode"></label>
+            <input asp-for="evCode" />
+            <span asp-validation-for="evCode"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="evName"></label>
+            <input asp-for="evName" />
+            <span asp-validation-for="evName"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="evDate"></label>
+            <input asp-for="evDate" type="date" />
+            <span asp-validation-for="evDate"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="evVenue"></label>
+            <input asp-for="evVenue" />
+            <span asp-validation-for="evVenue"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="evFee"></label>
+            <input asp-for="evFee" />
+            <span asp-validation-for="evFee"></span>
+        </div>
+
+        <div class="action-links">
+            <button type="submit">Save</button>
+            <a asp-action="Index">Back to List</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

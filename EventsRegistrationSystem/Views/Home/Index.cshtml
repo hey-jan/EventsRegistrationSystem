@@ -1,0 +1,40 @@
+@model EventsRegistrationSystem.ViewModels.HomeDashboardViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="page-section">
+    <h2>Overview</h2>
+    <p>Use the links below to manage events, participants, registrations, and registration monitoring.</p>
+</section>
+
+<section class="page-section">
+    <h2>Current Records</h2>
+    <table class="data-table">
+        <tbody>
+            <tr>
+                <th>Events</th>
+                <td>@Model.EventsCount</td>
+            </tr>
+            <tr>
+                <th>Participants</th>
+                <td>@Model.ParticipantsCount</td>
+            </tr>
+            <tr>
+                <th>Registrations</th>
+                <td>@Model.RegistrationsCount</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="page-section">
+    <h2>Go To</h2>
+    <div class="link-list">
+        <a asp-controller="Events" asp-action="Index">Events Management</a>
+        <a asp-controller="Participants" asp-action="Index">Participants Management</a>
+        <a asp-controller="Registrations" asp-action="Index">Participant Registration</a>
+        <a asp-controller="Monitoring" asp-action="Index">Events Registration Monitoring</a>
+    </div>
+</section>

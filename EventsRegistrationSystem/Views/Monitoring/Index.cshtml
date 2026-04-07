@@ -1,0 +1,52 @@
+@model EventsRegistrationSystem.ViewModels.MonitoringViewModel
+
+@{
+    ViewData["Title"] = "Monitoring";
+}
+
+<section class="page-section">
+    <h2>Events Registration Monitoring</h2>
+    <form asp-action="Index" method="get" class="search-form">
+        <div class="form-row">
+            <label for="eventName">Event Name</label>
+            <input id="eventName" name="eventName" value="@Model.EventName" />
+        </div>
+        <div class="action-links">
+            <button type="submit">Filter</button>
+            <a asp-action="Index">Clear</a>
+        </div>
+    </form>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Event Name</th>
+                <th>Participant's Full Name</th>
+                <th>Registration Date</th>
+                <th>Registration Fee Paid</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Records)
+        {
+            <tr>
+                <td>@item.EventName</td>
+                <td>@item.ParticipantName</td>
+                <td>@item.RegistrationDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.FeePaid.ToString("N2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="page-section">
+    <h3>Summary</h3>
+    <table class="data-table">
+        <tbody>
+            <tr><th>Number of Records</th><td>@Model.RecordCount</td></tr>
+            <tr><th>Total Registration Fees Paid</th><td>@Model.TotalFeesPaid.ToString("N2")</td></tr>
+            <tr><th>Total Amount of Discounts</th><td>@Model.TotalDiscounts.ToString("N2")</td></tr>
+        </tbody>
+    </table>
+</section>

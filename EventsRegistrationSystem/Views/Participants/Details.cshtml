@@ -1,0 +1,23 @@
+@model EventsRegistrationSystem.Models.Participant
+
+@{
+    ViewData["Title"] = "Participant Details";
+}
+
+<section class="page-section">
+    <h2>Participant Details</h2>
+    <table class="data-table">
+        <tbody>
+            <tr><th>Participant ID</th><td>@Model.partID</td></tr>
+            <tr><th>Event</th><td>@Model.Event?.evName</td></tr>
+            <tr><th>First Name</th><td>@Model.partFName</td></tr>
+            <tr><th>Last Name</th><td>@Model.partLName</td></tr>
+            <tr><th>Discount Rate</th><td>@Model.partDRate.ToString("P0")</td></tr>
+            <tr><th>Registration Count</th><td>@Model.Registrations.Count</td></tr>
+        </tbody>
+    </table>
+    <div class="action-links">
+        <a asp-action="Edit" asp-route-id="@Model.partID">Edit</a>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</section>

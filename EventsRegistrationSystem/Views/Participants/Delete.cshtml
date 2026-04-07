@@ -1,0 +1,24 @@
+@model EventsRegistrationSystem.Models.Participant
+
+@{
+    ViewData["Title"] = "Delete Participant";
+}
+
+<section class="page-section">
+    <h2>Delete Participant</h2>
+    <p>Delete this participant record?</p>
+    <table class="data-table">
+        <tbody>
+            <tr><th>Participant ID</th><td>@Model.partID</td></tr>
+            <tr><th>Name</th><td>@Model.partFName @Model.partLName</td></tr>
+            <tr><th>Event</th><td>@Model.Event?.evName</td></tr>
+        </tbody>
+    </table>
+    <form asp-action="Delete" method="post" class="simple-form">
+        <input type="hidden" asp-for="partID" />
+        <div class="action-links">
+            <button type="submit">Delete</button>
+            <a asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>

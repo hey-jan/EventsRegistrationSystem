@@ -1,0 +1,54 @@
+@model EventsRegistrationSystem.Models.Participant
+
+@{
+    ViewData["Title"] = "Add Participant";
+}
+
+<section class="page-section">
+    <h2>Add Participant</h2>
+    <form asp-action="Create" method="post" class="simple-form">
+        <div asp-validation-summary="ModelOnly" class="message error-message"></div>
+
+        <div class="form-row">
+            <label asp-for="partID"></label>
+            <input asp-for="partID" />
+            <span asp-validation-for="partID"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="evCode"></label>
+            <select asp-for="evCode" asp-items="ViewBag.EventOptions">
+                <option value="">Select Event</option>
+            </select>
+            <span asp-validation-for="evCode"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="partFName"></label>
+            <input asp-for="partFName" />
+            <span asp-validation-for="partFName"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="partLName"></label>
+            <input asp-for="partLName" />
+            <span asp-validation-for="partLName"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="partDRate"></label>
+            <input asp-for="partDRate" />
+            <small>Enter a value from 0 to 1. Example: 0.10 for 10%.</small>
+            <span asp-validation-for="partDRate"></span>
+        </div>
+
+        <div class="action-links">
+            <button type="submit">Save</button>
+            <a asp-action="Index">Back to List</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
